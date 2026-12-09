@@ -1,0 +1,37 @@
+start
+   Declarations
+      num workingYears
+      num annualSavings
+      num balance = 0
+      num interestRate = 0.03
+      num annualSpending = 60000
+      num MAX_RETIREMENT_YEARS = 30
+      num yearCount = 0
+
+   output "Enter the number of working years remaining: "
+   input workingYears
+
+   output "Enter the annual amount of money you can save: "
+   input annualSavings
+
+   // Phase 1: Accumulate savings during working years
+   while yearCount < workingYears
+      balance = balance + annualSavings
+      balance = balance + (balance * interestRate)
+      yearCount = yearCount + 1
+   endwhile
+
+   // Phase 2: Display retirement schedule
+   output "Retirement Schedule for Skulling Financial Services"
+   output "Year   Starting Balance"
+   yearCount = 0
+
+   while yearCount <= MAX_RETIREMENT_YEARS AND balance > 0
+      output yearCount, "      $", balance
+      balance = balance - annualSpending
+      if balance > 0 then
+         balance = balance + (balance * interestRate)
+      endif
+      yearCount = yearCount + 1
+   endwhile
+stop
