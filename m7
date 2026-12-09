@@ -1,0 +1,17 @@
+start
+   Declarations
+      num number
+      num sum = 0
+      num QUIT = 0
+
+   output "Enter a number or ", QUIT, " to quit: "
+   input number
+
+   while number <> QUIT
+      sum = sum + number
+      output "Enter a number or ", QUIT, " to quit: "
+      input number
+   endwhile
+
+   output "The sum of the numbers is ", sum
+stop
